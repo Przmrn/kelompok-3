@@ -101,11 +101,11 @@ export interface Registration {
   paidAt: string | null;
   paymentStatus: PaymentStatus;
   registrationStatus: RegistrationStatus;
-  cancelledAt?: string;
-  daysBeforeBatchStart?: number;
-  refundPercentage?: number;
-  refundAmount?: number;
-  cancellationReason?: string;
+  cancelledAt?: string | null;
+  daysBeforeBatchStart?: number | null;
+  refundPercentage?: number | null;
+  refundAmount?: number | null;
+  cancellationReason?: string | null;
   refundedAt?: string | null;
   refundedByUserId?: number | null;
   refundReference?: string | null;
@@ -123,7 +123,9 @@ export interface InstallmentSchedule {
 }
 
 export interface PaymentDetail extends Pick<Registration,
-  'registrationNumber' | 'paymentMethod' | 'totalAmount' | 'paidAmount' | 'paymentStatus' | 'registrationStatus'> {
+  'registrationNumber' | 'paymentMethod' | 'totalAmount' | 'paidAmount' | 'paymentStatus' | 'registrationStatus' |
+  'cancelledAt' | 'daysBeforeBatchStart' | 'refundPercentage' | 'refundAmount' | 'cancellationReason' |
+  'refundedAt' | 'refundedByUserId' | 'refundReference'> {
   registrationId: number;
   remainingAmount: number;
   paidAt: string | null;
