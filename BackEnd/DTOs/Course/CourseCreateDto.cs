@@ -14,7 +14,7 @@ namespace BackEnd.DTOs.Course
         [Range(1, int.MaxValue, ErrorMessage = "DurationHours harus lebih dari 0")]
         public int DurationHours { get; set; }
 
-        [Range(typeof(decimal), "0.01", "79228162514264337593543950335", ParseLimitsInInvariantCulture = true)]
+        [Range(0.01, double.MaxValue, ErrorMessage = "BasePrice harus lebih dari 0.")]
         [Column(TypeName = "decimal(15,2)")]
         public decimal BasePrice { get; set; }
     }

@@ -21,17 +21,5 @@ namespace BackEnd.DTOs.CourseBatch
 
         [Range(1, 30)]
         public int MaxSeats { get; set; }
-
-        public Models.CourseBatch ToBatch() => new()
-        {
-            CourseId = CourseId,
-            LocationId = LocationId,
-            BatchName = BatchName,
-            StartDate = StartDate,
-            EndDate = EndDate,
-            StartTime = StartTime,
-            EndTime = EndTime,
-            MaxSeats = MaxSeats
-        };
     }
 }

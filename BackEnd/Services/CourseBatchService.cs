@@ -68,9 +68,7 @@ namespace BackEnd.Services
                 dto.EndTime,
                 dto.MaxSeats);
 
-            var courseBatch = dto.ToBatch();
-
-            courseBatch.CourseStatus = CourseBatchStatus.OPEN;
+            var courseBatch = MapToEntity(dto);
 
             await _batchRepository.AddAsync(courseBatch);
             await _batchRepository.SaveChangesAsync();
@@ -202,6 +200,23 @@ namespace BackEnd.Services
                 throw new AppException(
                     "Kapasitas batch harus antara 1 sampai 30.");
             }
+        }
+
+        private static CourseBatch MapToEntity(
+            CourseBatchCreateDto dto)
+        {
+            return new CourseBatch
+            {
+                CourseId = dto.CourseId,
+                LocationId = dto.LocationId,
+                BatchName = dto.BatchName,
+                StartDate = dto.StartDate,
+                EndDate = dto.EndDate,
+                StartTime = dto.StartTime,
+                EndTime = dto.EndTime,
+                MaxSeats = dto.MaxSeats,
+                CourseStatus = CourseBatchStatus.OPEN
+            };
         }
 
         private CourseBatchResponseDto MapToResponseDto(
