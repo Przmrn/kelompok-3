@@ -24,11 +24,17 @@ artifacts/
 .env.*
 !.env.example
 
-# Local configuration
+# Local application settings
 appsettings.json
 appsettings.Development.json
 appsettings.Local.json
 appsettings.*.Local.json
+**/appsettings*.json
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
 
 # Logs and temporary files
 logs/
@@ -45,11 +51,4 @@ TestResults/
 Thumbs.db
 desktop.ini
 
-# Publish output
-publish/
-artifacts/
-
 Diskusi Kelompok 3.md
-
-# Ignore all appsettings files because they may contain local secrets
-**/appsettings*.json
